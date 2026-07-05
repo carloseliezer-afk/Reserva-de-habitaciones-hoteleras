@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserva de Habitaciones — Hotel Costa Azul</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316241D'/%3E%3Cpath d='M6 20h20M9 20v-6h14v6' stroke='%23D4AF37' stroke-width='2' fill='none'/%3E%3Ccircle cx='12' cy='11' r='2' fill='%232B7A62'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="marca">
+    <span class="logo">🏨</span>
+    <h1>Hotel Costa Azul</h1>
+  </div>
+  <nav class="menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#habitaciones">Habitaciones</a>
+    <a href="#reserva">Reservar</a>
+    <a href="#cgi">CGI</a>
+    <a href="#jsp">JSP</a>
+    <a href="#applets">Applets</a>
+  </nav>
+</header>
+
+<main class="contenedor">
+
+  <!-- 6.1 JAVASCRIPT EN CLIENTE Y SERVIDOR -->
+  <section id="inicio" class="seccion">
+    <span class="etiqueta">6.1 — JavaScript en cliente y servidor</span>
+    <h2>Reserva de habitaciones en línea</h2>
+    <p class="lead">Este proyecto aplica los seis tópicos de la Unidad 6 al caso <strong>Reserva de habitaciones hoteleras</strong>. El formulario de abajo valida los datos <em>en el cliente</em> con JavaScript y expresiones regulares; al enviarlo, intenta procesar la reserva <em>en el servidor</em> usando Node.js (archivo <code class="mono">server.js</code>). Si el servidor no está corriendo, la página lo indica y simula la respuesta localmente para que puedas ver el flujo completo de todas formas.</p>
+    <p class="nota-servidor" id="estadoServidor">Verificando conexión con el servidor…</p>
+  </section>
+
+  <!-- 6.2 JERARQUÍA DE OBJETOS -->
+  <section id="habitaciones" class="seccion">
+    <span class="etiqueta">6.2 — El lenguaje. Jerarquía de objetos</span>
+    <h2>Catálogo de habitaciones</h2>
+    <p>Esta lista no está escrita a mano en HTML: se genera con JavaScript a partir de un objeto <code class="mono">Hotel</code> que contiene un arreglo de objetos <code class="mono">habitaciones</code>, y cada habitación tiene su propio arreglo de <code class="mono">amenidades</code>. Haz clic en "Reservar esta" para llenar el formulario automáticamente (manipulación del DOM + eventos).</p>
+    <div id="listaHabitaciones" class="grid-habitaciones"><!-- generado por script.js --></div>
+  </section>
+
+  <!-- 6.3 EXPRESIONES REGULARES + FORMULARIO (también parte de 6.1) -->
+  <section id="reserva" class="seccion">
+    <span class="etiqueta">6.3 — Expresiones regulares</span>
+    <h2>Formulario de reserva</h2>
+    <p>Cada campo se valida con una expresión regular distinta al escribir. El mensaje de ayuda cambia de color según el resultado.</p>
+
+    <form id="formReserva" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. Carlos Valoy">
+        <span class="ayuda" id="ayudaNombre">Solo letras y espacios, mínimo 3 caracteres.</span>
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input type="text" id="correo" name="correo" placeholder="Ej. carlos@correo.com">
+        <span class="ayuda" id="ayudaCorreo">Formato: usuario@dominio.com</span>
+      </div>
+
+      <div class="campo">
+        <label for="telefono">Teléfono</label>
+        <input type="text" id="telefono" name="telefono" placeholder="Ej. 809-555-1234">
+        <span class="ayuda" id="ayudaTelefono">Formato: 809-555-1234</span>
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="habitacion">Habitación</label>
+          <select id="habitacion" name="habitacion"></select>
+        </div>
+        <div class="campo">
+          <label for="huespedes">Huéspedes</label>
+          <input type="number" id="huespedes" name="huespedes" min="1" value="1">
+          <span class="ayuda" id="ayudaHuespedes">No debe superar la capacidad de la habitación.</span>
+        </div>
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="entrada">Fecha de entrada</label>
+          <input type="date" id="entrada" name="entrada">
+        </div>
+        <div class="campo">
+          <label for="salida">Fecha de salida</label>
+          <input type="date" id="salida" name="salida">
+          <span class="ayuda" id="ayudaFechas">La salida debe ser posterior a la entrada.</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Confirmar reserva</button>
+      <div id="resultadoReserva" class="resultado"></div>
+    </form>
+  </section>
+
+  <!-- 6.4 CGI -->
+  <section id="cgi" class="seccion">
+    <span class="etiqueta">6.4 — Common Gateway Interface (CGI)</span>
+    <h2>Simulación de un script CGI</h2>
+    <p>CGI es una tecnología anterior a Node.js: el servidor web (por ejemplo Apache) ejecuta un programa externo por cada solicitud, y ese programa debe imprimir manualmente las cabeceras HTTP y el HTML de respuesta por su salida estándar. El archivo <code class="mono">cgi-bin/reservar.js</code> de este proyecto simula ese comportamiento: se ejecuta con <code class="mono">node cgi-bin/reservar.js</code> pasando datos como variable de entorno (igual que haría Apache) y él mismo construye la respuesta.</p>
+    <pre class="codigo"><code>QUERY_STRING="habitacion=102&amp;huespedes=2" node cgi-bin/reservar.js</code></pre>
+    <p class="nota">En un servidor real, este archivo estaría en la carpeta <code class="mono">cgi-bin/</code> con permisos de ejecución, y Apache lo invocaría automáticamente al recibir una solicitud a esa ruta.</p>
+  </section>
+
+  <!-- 6.6 JSP -->
+  <section id="jsp" class="seccion">
+    <span class="etiqueta">6.6 — Java Server Pages (JSP)</span>
+    <h2>Simulación de una página JSP</h2>
+    <p>JSP mezcla HTML con código Java dentro de etiquetas <code class="mono">&lt;% %&gt;</code>, y ese código se ejecuta en un servidor con motor de servlets (como Apache Tomcat) antes de enviar el HTML final al navegador. El archivo <code class="mono">jsp-simulacion/reservar.jsp</code> muestra cómo se vería esa misma lógica de reserva escrita en JSP. No se ejecuta aquí (necesitaría Tomcat instalado), pero puedes abrirlo para ver el código comentado.</p>
+    <p class="nota">La tabla siguiente compara cómo cada tecnología de la unidad resolvería el mismo paso: "recibir los datos del formulario y confirmar la reserva".</p>
+    <table class="comparacion">
+      <thead><tr><th>Tecnología</th><th>Dónde se ejecuta</th><th>Cómo genera la respuesta</th></tr></thead>
+      <tbody>
+        <tr><td>JavaScript (cliente)</td><td>Navegador del huésped</td><td>Manipula el DOM directamente, sin recargar la página</td></tr>
+        <tr><td>Node.js (servidor)</td><td>Servidor, con JavaScript</td><td>Responde JSON o HTML por medio de un framework como Express</td></tr>
+        <tr><td>CGI</td><td>Servidor, proceso externo por solicitud</td><td>Imprime cabeceras y HTML manualmente por salida estándar</td></tr>
+        <tr><td>JSP</td><td>Servidor, motor de servlets Java</td><td>Compila el archivo .jsp a un servlet Java que arma el HTML</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6.5 APPLETS -->
+  <section id="applets" class="seccion">
+    <span class="etiqueta">6.5 — Applets de Java</span>
+    <h2>De un Applet a una solución moderna</h2>
+    <p><strong>Caso donde antes se habría usado un Applet:</strong> a finales de los años 90 y 2000, un mapa interactivo del hotel donde el huésped hace clic sobre una habitación para ver su disponibilidad se habría construido como un <em>Applet de Java</em>: un programa <code class="mono">.jar</code> que el navegador descargaba y ejecutaba dentro de una máquina virtual de Java embebida en la página, usando la etiqueta <code class="mono">&lt;applet&gt;</code>.</p>
+    <p><strong>Por qué ya no se usa:</strong> los navegadores modernos eliminaron el soporte a Java Applets por razones de seguridad y rendimiento; hoy ese mismo mapa interactivo se resuelve con HTML5, CSS y JavaScript, sin plugins ni máquinas virtuales adicionales.</p>
+    <p>Abajo está la versión moderna: un mapa de habitaciones construido con los mismos datos del objeto <code class="mono">Hotel</code> de la sección 6.2, coloreado según disponibilidad y con clic interactivo — todo con JavaScript nativo del navegador.</p>
+    <div id="mapaHabitaciones" class="mapa-habitaciones"><!-- generado por script.js --></div>
+    <p class="leyenda">
+      <span><span class="punto punto-verde"></span> Disponible</span>
+      <span><span class="punto punto-rojo"></span> Ocupada</span>
+    </p>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <p>Hotel Costa Azul — proyecto académico, Unidad 6: JavaScript.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

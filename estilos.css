@@ -1,0 +1,294 @@
+/* =======================================================
+   Hotel Costa Azul — estilos.css
+   Unidad 6: JavaScript — Reserva de habitaciones hoteleras
+   ======================================================= */
+
+:root {
+  --ink: #16241D;
+  --emerald: #1F5C4A;
+  --emerald-light: #2B7A62;
+  --gold: #D4AF37;
+  --ivory: #FAF7F0;
+  --tarjeta: #FFFFFF;
+  --borde: #E3DFD3;
+  --texto-suave: #55605A;
+  --rojo: #C0392B;
+  --verde-estado: #2FAE66;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: var(--ivory);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  margin: 0 0 0.4em;
+}
+
+code, code.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  background: rgba(31, 92, 74, 0.08);
+  color: var(--emerald);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ---- Cabecera ---- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 32px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca h1 { font-size: 1.3rem; color: #fff; }
+.logo { font-size: 1.4rem; }
+
+.menu { display: flex; gap: 20px; flex-wrap: wrap; }
+.menu a {
+  color: #C9D2CB;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.menu a:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ---- Contenedor general ---- */
+.contenedor {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.seccion {
+  padding: 48px 0;
+  border-top: 1px solid var(--borde);
+}
+
+#inicio.seccion { border-top: none; }
+
+.etiqueta {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--emerald);
+  background: rgba(31, 92, 74, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 10px;
+}
+
+.lead { max-width: 68ch; color: var(--texto-suave); font-size: 1.02rem; }
+
+.nota-servidor {
+  margin-top: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #F0EEE4;
+  color: var(--texto-suave);
+  display: inline-block;
+}
+.nota-servidor.ok { background: rgba(47, 174, 102, 0.15); color: var(--verde-estado); }
+.nota-servidor.local { background: rgba(212, 175, 55, 0.18); color: #8a6d1a; }
+
+/* ---- Catálogo de habitaciones (6.2) ---- */
+.grid-habitaciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.habitacion-card {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.habitacion-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(22,36,29,0.1); }
+
+.habitacion-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.habitacion-card .precio { color: var(--emerald); font-weight: 600; margin-bottom: 8px; }
+.habitacion-card ul { list-style: none; padding: 0; margin: 10px 0; font-size: 0.85rem; color: var(--texto-suave); }
+.habitacion-card ul li::before { content: "· "; color: var(--gold); font-weight: 700; }
+.habitacion-card .estado-chip {
+  display: inline-block; font-size: 0.72rem; padding: 2px 9px; border-radius: 10px;
+  text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;
+}
+.estado-chip.disponible { background: rgba(47,174,102,0.15); color: var(--verde-estado); }
+.estado-chip.ocupada { background: rgba(192,57,43,0.12); color: var(--rojo); }
+
+.btn-mini {
+  margin-top: 10px;
+  background: var(--emerald);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-mini:hover { background: var(--emerald-light); }
+.btn-mini:disabled { background: #C9C4B4; cursor: not-allowed; }
+
+/* ---- Formulario (6.1 y 6.3) ---- */
+form {
+  margin-top: 22px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 26px;
+  max-width: 560px;
+}
+
+.campo { margin-bottom: 16px; }
+.fila { display: flex; gap: 16px; }
+.fila .campo { flex: 1; }
+
+label { display: block; font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 6px; }
+
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(31,92,74,0.15);
+}
+
+.ayuda { display: block; font-size: 0.78rem; margin-top: 4px; color: var(--texto-suave); }
+.ayuda.valido { color: var(--verde-estado); }
+.ayuda.invalido { color: var(--rojo); }
+
+.btn {
+  margin-top: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.btn:hover { background: #C39D2E; }
+.btn:active { transform: scale(0.98); }
+
+.resultado {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  padding: 12px 14px;
+  border-radius: 8px;
+  display: none;
+}
+.resultado.exito { display: block; background: rgba(47,174,102,0.13); color: var(--verde-estado); }
+.resultado.error { display: block; background: rgba(192,57,43,0.1); color: var(--rojo); }
+
+/* ---- CGI / JSP ---- */
+.codigo {
+  background: var(--ink);
+  color: #E4E9E6;
+  padding: 14px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+}
+.codigo code { background: none; color: inherit; padding: 0; }
+
+.nota {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  background: #F0EEE4;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.comparacion {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  font-size: 0.88rem;
+}
+.comparacion th, .comparacion td { border: 1px solid var(--borde); padding: 10px 12px; text-align: left; }
+.comparacion th { background: var(--ink); color: #fff; }
+.comparacion tr:nth-child(even) td { background: #F5F3EB; }
+
+/* ---- Mapa de habitaciones (6.5) ---- */
+.mapa-habitaciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+  max-width: 460px;
+}
+.celda-mapa {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease;
+}
+.celda-mapa:hover { transform: scale(1.06); }
+.celda-mapa.disponible { background: var(--verde-estado); }
+.celda-mapa.ocupada { background: var(--rojo); cursor: not-allowed; }
+
+.leyenda { display: flex; gap: 22px; margin-top: 14px; font-size: 0.85rem; color: var(--texto-suave); }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.punto { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.punto-verde { background: var(--verde-estado); }
+.punto-rojo { background: var(--rojo); }
+
+/* ---- Pie ---- */
+.pie {
+  text-align: center;
+  padding: 26px;
+  background: var(--ink);
+  color: #C9D2CB;
+  font-size: 0.85rem;
+  margin-top: 20px;
+}
+
+/* ---- Responsivo ---- */
+@media (max-width: 700px) {
+  .fila { flex-direction: column; gap: 0; }
+  .cabecera { padding: 14px 18px; }
+  .contenedor { padding: 0 18px; }
+}
